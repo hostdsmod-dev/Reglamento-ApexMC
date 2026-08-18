@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ApexMC | Normas</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #07090d;
+    color: #f5f7fa;
+    overflow-x: hidden;
+}
+
+/* Fondo */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(100, 120, 255, .12), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(0, 200, 255, .08), transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #07090d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #303744;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5565;
+}
+
+/* Header */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background: rgba(7, 9, 13, .78);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7289ff, #4e6cff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px rgba(95, 115, 255, .3);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #aeb5c2;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .25s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 560px;
+    padding: 150px 8% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: fadeUp 1s ease forwards;
+}
+
+.badge {
+    display: inline-flex;
+    padding: 8px 14px;
+    border: 1px solid rgba(114,137,255,.3);
+    background: rgba(114,137,255,.08);
+    color: #9caeff;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 82px);
+    line-height: 1;
+    letter-spacing: -4px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #fff, #8297ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #9da5b3;
+    max-width: 680px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Main */
+
+.container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+/* Search */
+
+.search-box {
+    position: relative;
+    margin: 20px auto 60px;
+    max-width: 700px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 18px 22px;
+    background: #0e1118;
+    border: 1px solid #202632;
+    border-radius: 14px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+    transition: .25s;
+}
+
+.search-box input:focus {
+    border-color: #7185ff;
+    box-shadow: 0 0 0 4px rgba(113,133,255,.08);
+}
+
+/* Layout */
+
+.rules-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* Sidebar */
+
+.sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.sidebar-title {
+    color: #777f8e;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: #969eab;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 4px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    color: white;
+    background: rgba(255,255,255,.05);
+}
+
+/* Rules */
+
+.rules {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.rule {
+    background: linear-gradient(145deg, rgba(18,22,30,.95), rgba(11,14,20,.95));
+    border: 1px solid #202631;
+    border-radius: 18px;
+    padding: 28px;
+    transition: .3s;
+    animation: fadeUp .7s ease both;
+}
+
+.rule:hover {
+    transform: translateY(-3px);
+    border-color: #35405b;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.rule-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.rule-number {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(114,137,255,.1);
+    border: 1px solid rgba(114,137,255,.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #91a1ff;
+    font-weight: 800;
+}
+
+.rule h2 {
+    font-size: 20px;
+}
+
+.rule p {
+    color: #9da5b2;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.rule ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rule li {
+    color: #b5bdc9;
+    line-height: 1.6;
+    padding-left: 24px;
+    position: relative;
+}
+
+.rule li::before {
+    content: "›";
+    position: absolute;
+    left: 4px;
+    color: #778cff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Important */
+
+.warning {
+    margin-top: 15px;
+    padding: 15px 17px;
+    background: rgba(255, 190, 70, .06);
+    border: 1px solid rgba(255,190,70,.15);
+    border-radius: 10px;
+    color: #c8b998;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Sanctions */
+
+.sanctions {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.sanction {
+    background: #0b0e14;
+    border: 1px solid #242a35;
+    padding: 15px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #aab2bf;
+}
+
+.sanction strong {
+    display: block;
+    color: white;
+    margin-bottom: 5px;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 100px;
+    padding: 50px 20px;
+    border-top: 1px solid #191e27;
+    text-align: center;
+    color: #717987;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #aab2bf;
+}
+
+/* Back top */
+
+.top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #151a23;
+    border: 1px solid #29303d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Animations */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+    header {
+        padding: 0 20px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 130px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .rules-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        display: none;
+    }
+
+    .sanctions {
+        grid-template-columns: 1fr;
+    }
+
+    .rule {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">MC</div>
+        <span>ApexMC</span>
+    </div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#normas">Normas</a>
+        <a href="#sanciones">Sanciones</a>
+    </nav>
+
+</header>
+
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ● Normativa oficial de ApexMC
+        </div>
+
+        <h1>
+            Normas de <span>ApexMC</span>
+        </h1>
+
+        <p>
+            Estas normas existen para mantener una comunidad justa,
+            respetuosa y divertida para todos. Léelas antes de comenzar
+            a jugar y asegúrate de cumplirlas en todo momento.
+        </p>
+
+    </div>
+
+</section>
+
+
+<main class="container">
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Buscar una norma..."
+        >
+    </div>
+
+
+    <div class="rules-layout" id="normas">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                Normativa ApexMC
+            </div>
+
+            <a href="#regla1">01 · Respeto</a>
+            <a href="#regla2">02 · Trampas</a>
+            <a href="#regla3">03 · Chat</a>
+            <a href="#regla4">04 · Publicidad</a>
+            <a href="#regla5">05 · Construcciones</a>
+            <a href="#regla6">06 · Bugs</a>
+            <a href="#regla7">07 · Staff</a>
+            <a href="#regla8">08 · Comercio</a>
+            <a href="#regla9">09 · Cuentas</a>
+            <a href="#regla10">10 · Sanciones</a>
+
+        </aside>
+
+
+        <section class="rules">
+
+
+            <article class="rule" id="regla1">
+
+                <div class="rule-header">
+                    <div class="rule-number">01</div>
+                    <h2>🤝 Respeto</h2>
+                </div>
+
+                <p>
+                    Todos los jugadores deben mantener un comportamiento
+                    respetuoso dentro de ApexMC y hacia el resto de la
+                    comunidad.
+                </p>
+
+                <ul>
+                    <li>Trata a los demás jugadores con respeto.</li>
+                    <li>No se permiten amenazas o acoso.</li>
+                    <li>No discrimines ni ataques a otros usuarios.</li>
+                    <li>Evita provocar conflictos innecesarios.</li>
+                    <li>Respeta las decisiones del equipo cuando correspondan.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla2">
+
+                <div class="rule-header">
+                    <div class="rule-number">02</div>
+                    <h2>🚫 Trampas y ventajas ilegales</h2>
+                </div>
+
+                <p>
+                    El uso de cualquier herramienta que proporcione una
+                    ventaja injusta está prohibido en ApexMC.
+                </p>
+
+                <ul>
+                    <li>No utilices hacks o cheats.</li>
+                    <li>No utilices modificaciones ilegales.</li>
+                    <li>No utilices autoclickers para obtener ventajas.</li>
+                    <li>No intentes modificar el funcionamiento del servidor.</li>
+                    <li>No compartas métodos para conseguir ventajas ilegales.</li>
+                </ul>
+
+                <div class="warning">
+                    ⚠️ El uso de ventajas ilegales puede provocar una
+                    suspensión grave o permanente.
+                </div>
+
+            </article>
+
+
+            <article class="rule" id="regla3">
+
+                <div class="rule-header">
+                    <div class="rule-number">03</div>
+                    <h2>💬 Uso del chat</h2>
+                </div>
+
+                <p>
+                    El chat debe utilizarse de manera adecuada para evitar
+                    molestias y mantener una conversación agradable.
+                </p>
+
+                <ul>
+                    <li>No hagas spam.</li>
+                    <li>No hagas flood.</li>
+                    <li>No abuses de las mayúsculas.</li>
+                    <li>No envíes contenido inapropiado.</li>
+                    <li>No molestes repetidamente a otros jugadores.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla4">
+
+                <div class="rule-header">
+                    <div class="rule-number">04</div>
+                    <h2>📢 Publicidad</h2>
+                </div>
+
+                <p>
+                    La publicidad no autorizada puede perjudicar a la
+                    comunidad y por ello está restringida.
+                </p>
+
+                <ul>
+                    <li>No anuncies otros servidores sin autorización.</li>
+                    <li>No promociones otras comunidades.</li>
+                    <li>No envíes invitaciones promocionales.</li>
+                    <li>No utilices el chat para promocionar servicios externos.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla5">
+
+                <div class="rule-header">
+                    <div class="rule-number">05</div>
+                    <h2>🏠 Construcciones y propiedades</h2>
+                </div>
+
+                <p>
+                    Respeta el trabajo y las propiedades de los demás
+                    jugadores.
+                </p>
+
+                <ul>
+                    <li>No destruyas construcciones ajenas.</li>
+                    <li>No robes objetos de otros jugadores.</li>
+                    <li>No modifiques propiedades sin permiso.</li>
+                    <li>No construyas contenido ofensivo o inapropiado.</li>
+                    <li>Respeta las zonas protegidas.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla6">
+
+                <div class="rule-header">
+                    <div class="rule-number">06</div>
+                    <h2>🐛 Bugs y exploits</h2>
+                </div>
+
+                <p>
+                    Los errores de ApexMC deben ser reportados y no
+                    utilizados para obtener beneficios.
+                </p>
+
+                <ul>
+                    <li>No abuses de bugs.</li>
+                    <li>No dupliques objetos utilizando errores.</li>
+                    <li>No explotes fallos de economía.</li>
+                    <li>No compartas exploits para perjudicar al servidor.</li>
+                </ul>
+
+                <div class="warning">
+                    💡 Si encuentras un error, repórtalo al equipo de
+                    administración de ApexMC.
+                </div>
+
+            </article>
+
+
+            <article class="rule" id="regla7">
+
+                <div class="rule-header">
+                    <div class="rule-number">07</div>
+                    <h2>👮 Equipo de Staff</h2>
+                </div>
+
+                <p>
+                    El equipo de ApexMC trabaja para mantener el servidor
+                    funcionando correctamente.
+                </p>
+
+                <ul>
+                    <li>Respeta al equipo de moderación.</li>
+                    <li>No te hagas pasar por staff.</li>
+                    <li>No intentes manipular una investigación.</li>
+                    <li>Utiliza los canales correspondientes para reclamar.</li>
+                    <li>Presenta pruebas cuando realices una denuncia.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla8">
+
+                <div class="rule-header">
+                    <div class="rule-number">08</div>
+                    <h2>💰 Comercio</h2>
+                </div>
+
+                <p>
+                    Los intercambios entre jugadores deben realizarse de
+                    forma honesta dentro de ApexMC.
+                </p>
+
+                <ul>
+                    <li>No estafes a otros jugadores.</li>
+                    <li>Cumple los acuerdos realizados.</li>
+                    <li>No falsifiques objetos o monedas.</li>
+                    <li>No engañes mediante intercambios.</li>
+                    <li>Reporta cualquier estafa al equipo.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla9">
+
+                <div class="rule-header">
+                    <div class="rule-number">09</div>
+                    <h2>🔐 Seguridad de las cuentas</h2>
+                </div>
+
+                <p>
+                    Cada jugador es responsable de proteger correctamente
+                    su cuenta.
+                </p>
+
+                <ul>
+                    <li>No compartas tus credenciales.</li>
+                    <li>No intentes acceder a cuentas ajenas.</li>
+                    <li>No compartas información privada de otros usuarios.</li>
+                    <li>Utiliza contraseñas seguras cuando corresponda.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="rule" id="regla10">
+
+                <div class="rule-header">
+                    <div class="rule-number">10</div>
+                    <h2>⚖️ Sistema de sanciones</h2>
+                </div>
+
+                <p>
+                    Las sanciones dependen de la gravedad de la infracción,
+                    el historial del jugador y las circunstancias del caso.
+                </p>
+
+                <div class="sanctions" id="sanciones">
+
+                    <div class="sanction">
+                        <strong>01</strong>
+                        Advertencia
+                    </div>
+
+                    <div class="sanction">
+                        <strong>02</strong>
+                        Silencio
+                    </div>
+
+                    <div class="sanction">
+                        <strong>03</strong>
+                        Expulsión
+                    </div>
+
+                    <div class="sanction">
+                        <strong>04</strong>
+                        Suspensión
+                    </div>
+
+                    <div class="sanction">
+                        <strong>05</strong>
+                        Baneo
+                    </div>
+
+                </div>
+
+                <div class="warning">
+                    ⚖️ El orden anterior es orientativo. Una infracción
+                    especialmente grave puede recibir una sanción mayor
+                    directamente.
+                </div>
+
+            </article>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <strong>ApexMC</strong><br><br>
+
+    Normativa oficial de ApexMC · Todos los derechos reservados.
+
+</footer>
+
+
+<button class="top" id="top">
+    ↑
+</button>
+
+
+<script>
+
+/* Buscador */
+
+const search = document.getElementById("search");
+const rules = document.querySelectorAll(".rule");
+
+search.addEventListener("input", () => {
+
+    const value = search.value.toLowerCase().trim();
+
+    rules.forEach(rule => {
+
+        const text = rule.innerText.toLowerCase();
+
+        if (text.includes(value)) {
+            rule.style.display = "";
+        } else {
+            rule.style.display = "none";
+        }
+
+    });
+
+});
+
+
+/* Botón volver arriba */
+
+const topButton = document.getElementById("top");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+        topButton.classList.add("show");
+    } else {
+        topButton.classList.remove("show");
+    }
+
+});
+
+topButton.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* Animación al aparecer */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = "running";
+        }
+
+    });
+
+}, {
+    threshold: .1
+});
+
+rules.forEach(rule => {
+    rule.style.animationPlayState = "paused";
+    observer.observe(rule);
+});
+
+</script>
+
+</body>
+</html>
